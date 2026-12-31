@@ -28,7 +28,7 @@ sh scripts/install-hooks.sh
 
 Or from a terminal: `GEMINI_API_KEY=... .venv/bin/gemini-notes-mcp`.
 
-The model name defaults to the one in [Google's quickstart](https://aistudio.google.com/docs/get-started). Set `GEMINI_MODEL` to change it. Check Google's terms for the free tier before sending anything beyond made-up text.
+The model defaults to `gemini-3.5-flash-lite`. Set `GEMINI_MODEL` to change it. Check Google's terms for the free tier before sending anything beyond made-up text.
 
 ## Safety
 

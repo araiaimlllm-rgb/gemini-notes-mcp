@@ -18,7 +18,7 @@ MAX_PROMPT = 8000
 MAX_TITLE = 120
 MAX_NOTE = 4000
 MAX_RESULTS = 20
-DEFAULT_MODEL = "gemini-helium"  # the model name used in Google's own quickstart; override with GEMINI_MODEL
+DEFAULT_MODEL = "gemini-3.5-flash-lite"  # fast; override with GEMINI_MODEL
 
 mcp = MCPServer("gemini-notes")
 
