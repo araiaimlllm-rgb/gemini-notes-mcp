@@ -1,0 +1,19 @@
+{
+  "inputs": [
+    {
+      "type": "promptString",
+      "id": "gemini-api-key",
+      "description": "Your own Google AI Studio API key (personal account)",
+      "password": true
+    }
+  ],
+  "servers": {
+    "gemini-notes": {
+      "type": "stdio",
+      "command": "${workspaceFolder}/.venv/bin/gemini-notes-mcp",
+      "env": {
+        "GEMINI_API_KEY": "${input:gemini-api-key}"
+      }
+    }
+  }
+}

@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "gemini-notes-mcp"
+version = "0.1.0"
+description = "A small MCP server that asks Gemini and keeps local notes. Demo for the AI for IT series."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.10"
+dependencies = ["mcp>=2.4,<3", "google-genai>=3.12,<4"]
+
+[project.optional-dependencies]
+dev = ["pytest>=9"]
+
+[project.scripts]
+gemini-notes-mcp = "gemini_notes_mcp.server:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]

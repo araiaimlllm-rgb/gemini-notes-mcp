@@ -1,0 +1,30 @@
+#!/bin/sh
+# Blocks a commit that contains a key, a token, a private key, or a word from your personal deny list.
+# Install once: sh scripts/install-hooks.sh
+# The deny list is a file OUTSIDE the repository (one word or phrase per line, case-insensitive):
+#   ~/.config/ai-for-it/denylist.txt   (put employer or client names here; never commit this file)
+
+files=$(git diff --cached --name-only --diff-filter=ACM)
+[ -z "$files" ] && exit 0
+status=0
+
+patterns='AIza[0-9A-Za-z_-]{30,}|gh[pousr]_[0-9A-Za-z]{30,}|github_pat_[0-9A-Za-z_]{30,}|-----BEGIN [A-Z ]*PRIVATE KEY-----|sk-[0-9A-Za-z]{30,}|(api[_-]?key|secret|token|password)[[:space:]]*[:=][[:space:]]*["'"'"'][^"'"'"' ]{12,}'
+if git diff --cached -U0 -- $files | grep '^+' | grep -v '^+++' | grep -E -i -q "$patterns"; then
+  echo "BLOCKED: this commit looks like it contains a key, token or password." >&2
+  status=1
+fi
+
+deny="$HOME/.config/ai-for-it/denylist.txt"
+if [ -f "$deny" ]; then
+  if git diff --cached -U0 -- $files | grep '^+' | grep -v '^+++' | grep -i -q -F -f "$deny"; then
+    echo "BLOCKED: this commit contains a word from your personal deny list (employer or client)." >&2
+    status=1
+  fi
+fi
+
+for f in $files; do
+  case "$f" in
+    .env|*/.env|*.db|*.sqlite|*.sqlite3|*.pem|*.key) echo "BLOCKED: $f must not be committed." >&2; status=1 ;;
+  esac
+done
+exit $status
